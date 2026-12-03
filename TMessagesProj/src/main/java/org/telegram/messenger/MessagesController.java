@@ -1433,18 +1433,6 @@ public class MessagesController extends BaseController implements NotificationCe
         } else if (pinnedNum1 != Integer.MIN_VALUE && pinnedNum2 == Integer.MIN_VALUE) {
             return -1;
         } else if (pinnedNum1 != Integer.MIN_VALUE) {
-            // The remembered (drag & drop) order of the pinned block wins for both real and
-            // client-side pins; chats pinned just now fall back to the server/local order.
-            final int order1 = NekoConfig.getPinOrderIndex(dialog1.id);
-            final int order2 = NekoConfig.getPinOrderIndex(dialog2.id);
-            if (order1 >= 0 && order2 >= 0) {
-                if (order1 < order2) {
-                    return -1;
-                } else if (order1 > order2) {
-                    return 1;
-                }
-                return 0;
-            }
             if (pinnedNum1 > pinnedNum2) {
                 return 1;
             } else if (pinnedNum1 < pinnedNum2) {
@@ -12440,6 +12428,10 @@ public class MessagesController extends BaseController implements NotificationCe
         for (int a = 0; a < allDialogs.size(); a++) {
             TLRPC.Dialog d = allDialogs.get(a);
             if (!d.pinned) {
+                if (NekoConfig.isLocalPin(d.id)) {
+                    // Client-side pins live inside the pinned block and must not stop the scan.
+                    continue;
+                }
                 if (d.id != promoDialogId) {
                     break;
                 }
@@ -17379,6 +17371,10 @@ public class MessagesController extends BaseController implements NotificationCe
                     continue;
                 }
                 if (!dialog.pinned) {
+                    if (NekoConfig.isLocalPin(dialog.id)) {
+                        // Client-side pins are not part of the server order.
+                        continue;
+                    }
                     if (dialog.id != promoDialogId) {
                         break;
                     }
@@ -17445,6 +17441,9 @@ public class MessagesController extends BaseController implements NotificationCe
                     continue;
                 }
                 if (!d.pinned) {
+                    if (NekoConfig.isLocalPin(d.id)) {
+                        continue;
+                    }
                     if (d.id != promoDialogId) {
                         break;
                     }
@@ -17641,6 +17640,9 @@ public class MessagesController extends BaseController implements NotificationCe
                             continue;
                         }
                         if (!dialog.pinned) {
+                            if (NekoConfig.isLocalPin(dialog.id)) {
+                                continue;
+                            }
                             if (dialog.id != promoDialogId) {
                                 break;
                             }
@@ -22641,20 +22643,6 @@ public class MessagesController extends BaseController implements NotificationCe
                         }
                     }
                 }
-                // Keep the remembered pinned order in sync for folder tabs as well, so pins can
-                // be dragged there too (filter pins are not stored in dialog.pinned).
-                try {
-                    ArrayList<Long> pinnedIds = new ArrayList<>();
-                    for (int a = 0, N = dialogs.size(); a < N; a++) {
-                        TLRPC.Dialog d = dialogs.get(a);
-                        if (sortingDialogFilter.pinnedDialogs.indexOfKey(d.id) >= 0 || NekoConfig.isLocalPin(d.id)) {
-                            pinnedIds.add(d.id);
-                        } else {
-                            break;
-                        }
-                    }
-                    NekoConfig.syncPinOrder(pinnedIds);
-                } catch (Exception ignore) {}
             }
         }
 

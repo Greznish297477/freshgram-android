@@ -8768,6 +8768,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     } else {
                         pinnedCount++;
                     }
+                } else if (NekoConfig.isLocalPin(dialog1.id)) {
+                    // Client-side pins do not consume server slots, but they sit inside the block.
+                    continue;
                 } else if (!getMessagesController().isPromoDialog(dialog1.id, false)) {
                     break;
                 }
@@ -9362,6 +9365,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     } else {
                         pinnedCount++;
                     }
+                } else if (NekoConfig.isLocalPin(dialog.id)) {
+                    // Client-side pins do not consume server slots.
+                    continue;
                 } else if (!getMessagesController().isPromoDialog(dialog.id, false)) {
                     break;
                 }
@@ -9392,7 +9398,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     maxPinnedCount = getMessagesController().maxFolderPinnedDialogsCountDefault;
                 }
             } else {
-                maxPinnedCount = getUserConfig().isPremium() ? getMessagesController().dialogFiltersPinnedLimitPremium : getMessagesController().dialogFiltersPinnedLimitDefault;
+                maxPinnedCount = getUserConfig().isPremium() ? getMessagesController().maxPinnedDialogsCountPremium : getMessagesController().maxPinnedDialogsCountDefault;
             }
             if (newPinnedSecretCount + pinnedSecretCount > maxPinnedCount || newPinnedCount + pinnedCount - alreadyAdded > maxPinnedCount) {
                 if (folderId != 0 || filter != null) {

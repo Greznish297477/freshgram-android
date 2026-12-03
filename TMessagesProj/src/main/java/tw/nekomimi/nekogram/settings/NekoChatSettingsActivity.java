@@ -4,6 +4,7 @@ import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorColor;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -68,6 +69,7 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
     private final int disableJumpToNextRow = rowId++;
     private final int disableGreetingStickerRow = rowId++;
     private final int hideChannelBottomButtonsRow = rowId++;
+    private final int themeModeDefaultRow = rowId++;
     private final int doubleTapActionRow = rowId++;
     private final int maxRecentStickersRow = rowId++;
 
@@ -148,6 +150,7 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
         }
         items.add(UItem.asCheck(hideForwardRow, LocaleController.getString(R.string.HideForwardButton), LocaleController.getString(R.string.HideForwardButtonAbout)).slug("hideForward").setChecked(NekoConfig.hideForwardButton));
         items.add(UItem.asCheck(quickForwardRow, LocaleController.getString(R.string.QuickForward)).slug("quickForward").setChecked(NekoConfig.quickForward));
+        items.add(UItem.asCheck(themeModeDefaultRow, LocaleController.getString(R.string.ThemeModeDefault)).slug("themeModeDefault").setChecked(NekoConfig.themeModeDefault));
         items.add(UItem.asCheck(hideKeyboardOnChatScrollRow, LocaleController.getString(R.string.HideKeyboardOnChatScroll)).slug("hideKeyboardOnChatScroll").setChecked(NekoConfig.hideKeyboardOnChatScroll));
         items.add(UItem.asCheck(tryToOpenAllLinksInIVRow, LocaleController.getString(R.string.OpenAllLinksInInstantView)).slug("tryToOpenAllLinksInIV").setChecked(NekoConfig.tryToOpenAllLinksInIV));
         items.add(UItem.asCheck(disableJumpToNextRow, LocaleController.getString(R.string.DisableJumpToNextChannel)).slug("disableJumpToNext").setChecked(NekoConfig.disableJumpToNextChannel));
@@ -269,6 +272,13 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
             if (view instanceof TextCheckCell) {
                 ((TextCheckCell) view).setChecked(NekoConfig.hideForwardButton);
             }
+        } else if (id == themeModeDefaultRow) {
+            NekoConfig.themeModeDefault = !NekoConfig.themeModeDefault;
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(NekoConfig.themeModeDefault);
+            }
+            // TODO: Apply theme mode change to UI
+            // When themeModeDefault changes, UI colors should switch between Nekogram green and regular Telegram
         } else if (id == hideKeyboardOnChatScrollRow) {
             NekoConfig.toggleHideKeyboardOnChatScroll();
             if (view instanceof TextCheckCell) {

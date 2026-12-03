@@ -124,7 +124,12 @@ public class NekoConfig {
     public static boolean keepEditHistory = true;
     public static boolean hideSponsoredMessages = false;
     public static boolean keepDeleteHistory = true;
+    public static boolean themeModeDefault = false; // false = Nekogram green, true = regular Telegram
     public static boolean hideForwardButton = false;
+    
+    // Theme mode colors
+    // When themeModeDefault is true, use regular Telegram colors instead of Nekogram green
+    // This can be checked in the Theme class or ApplicationLoader
     public static boolean useSystemDns = false;
     public static boolean useIpv4Fetch = false;
     public static boolean peekLastSeen = false;
@@ -251,6 +256,7 @@ public class NekoConfig {
             keepEditHistory = preferences.getBoolean("keepEditHistory", true);
             hideSponsoredMessages = preferences.getBoolean("hideSponsoredMessages", false);
             keepDeleteHistory = preferences.getBoolean("keepDeleteHistory", true);
+        themeModeDefault = preferences.getBoolean("themeModeDefault", false);
             hideForwardButton = preferences.getBoolean("hideForwardButton", false);
             useSystemDns = preferences.getBoolean("useSystemDns", false);
             useIpv4Fetch = preferences.getBoolean("useIpv4Fetch", false);
@@ -418,7 +424,7 @@ public class NekoConfig {
         object.addProperty("fontFamily", preferences.getInt("fontFamily", FONT_FAMILY_SYSTEM));
         for (String key : new String[]{"antiRecall", "ghostMode", "keepDeletedDialogs", "streamerMode",
                 "unlimitedSelection", "keepEditHistory", "hideSponsoredMessages", "keepDeleteHistory",
-                "allowTabsReorder", "hideForwardButton", "useSystemDns", "useIpv4Fetch", "peekLastSeen", "materialBubbles"}) {
+                "themeModeDefault", "allowTabsReorder", "hideForwardButton", "useSystemDns", "useIpv4Fetch", "peekLastSeen", "materialBubbles"}) {
             if (preferences.contains(key)) {
                 object.addProperty(key, preferences.getBoolean(key, "keepEditHistory".equals(key) || "keepDeleteHistory".equals(key) || "allowTabsReorder".equals(key)));
             }
@@ -691,7 +697,7 @@ public class NekoConfig {
         }
         for (String key : new String[]{"antiRecall", "ghostMode", "keepDeletedDialogs", "streamerMode",
                 "unlimitedSelection", "keepEditHistory", "hideSponsoredMessages", "keepDeleteHistory",
-                "allowTabsReorder", "hideForwardButton", "useSystemDns", "useIpv4Fetch", "peekLastSeen", "materialBubbles"}) {
+                "themeModeDefault", "allowTabsReorder", "hideForwardButton", "useSystemDns", "useIpv4Fetch", "peekLastSeen", "materialBubbles"}) {
             if (object.has(key)) {
                 editor.putBoolean(key, object.get(key).getAsBoolean());
             }
@@ -1216,7 +1222,9 @@ public class NekoConfig {
                 localPins.add(dialogId);
             }
             if (!pinOrder.contains(dialogId)) {
-                pinOrder.add(dialogId);
+                // A pin added now should appear on top of the pinned block, exactly like a new
+                // server-side pin does.
+                pinOrder.add(0, dialogId);
                 savePinOrder();
             }
         } else {

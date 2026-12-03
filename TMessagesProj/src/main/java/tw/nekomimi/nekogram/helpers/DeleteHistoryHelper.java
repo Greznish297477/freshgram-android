@@ -16,8 +16,8 @@ import java.util.ArrayList;
  */
 public class DeleteHistoryHelper {
 
-    public static final int MAX_VERSIONS_PER_MESSAGE = 100;
-    public static final int MAX_TOTAL_ROWS = 20000;
+    public static final int MAX_VERSIONS_PER_MESSAGE = 10000;
+    public static final int MAX_TOTAL_ROWS = 500000;
 
     public static class DeleteEntry {
         public int messageId;

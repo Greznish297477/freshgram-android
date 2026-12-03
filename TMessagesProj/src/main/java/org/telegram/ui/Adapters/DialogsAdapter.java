@@ -1238,18 +1238,26 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
             updateList(null);
             return;
         }
-        // The visible order of the pinned block is stored locally, so it works for real pins and
-        // for client-side pins alike (including dragging one across the boundary between them).
-        NekoConfig.swapPinOrder(fromDialog.id, toDialog.id);
-        if (fromServer && toServer) {
-            // Both are real pins: also swap the server order so it stays consistent.
-            if (dialogsType == 7 || dialogsType == 8) {
+        if (dialogsType == 7 || dialogsType == 8) {
+            // Folder tabs keep the server-side filter order (a filter can have its own pin order).
+            if (fromServer && toServer) {
                 MessagesController.DialogFilter filter = MessagesController.getInstance(currentAccount).selectedDialogFilter[dialogsType == 8 ? 1 : 0];
                 int idx1 = filter.pinnedDialogs.get(fromDialog.id);
                 int idx2 = filter.pinnedDialogs.get(toDialog.id);
                 filter.pinnedDialogs.put(fromDialog.id, idx2);
                 filter.pinnedDialogs.put(toDialog.id, idx1);
+            } else if (!fromServer && !toServer) {
+                NekoConfig.swapLocalPins(fromDialog.id, toDialog.id);
             } else {
+                updateList(null);
+                return;
+            }
+        } else {
+            // The main list keeps one remembered order for real and client-side pins alike, so a
+            // local pin can be dragged past the server pins and vice versa.
+            NekoConfig.swapPinOrder(fromDialog.id, toDialog.id);
+            if (fromServer && toServer) {
+                // Both are real pins: also swap the server order so it stays consistent.
                 int oldNum = fromDialog.pinnedNum;
                 fromDialog.pinnedNum = toDialog.pinnedNum;
                 toDialog.pinnedNum = oldNum;

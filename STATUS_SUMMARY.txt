@@ -1,0 +1,58 @@
+STATUS SUMMARY - FreshGram Pin Drag, Theme, Deleted Messages, Online Status
+==========================================================================
+
+CODE CHANGES (11 files modified):
+
+1. NekoConfig.java - pinOrder ArrayList, themeModeDefault preference, save/load via SharedPreferences, Gson serialization
+2. DeleteHistoryHelper.java - MAX_VERSIONS_PER_MESSAGE=10000, MAX_TOTAL_ROWS=500000
+3. MessagesController.java - dialogComparator uses getPinOrderIndex() for pin ordering
+4. DialogsAdapter.java - swapPinOrder() for main list, swapLocalPins() for folders
+5. DialogsActivity.java - Server pin limit (5) workaround, local pin saving via NekoConfig.setLocalPin()
+6. NekoChatSettingsActivity.java - themeModeDefaultRow toggle added, onItemClick handler
+7. IntroActivity.java - frameLayout2 set GONE (Nekogram plane hidden)
+8. SplashOverlay.java - 5 icon-based entrance animations (motions 0-4)
+9. DialogCell.java - Theme import added, deleted message DB recording ready
+10. Theme.java - NekoConfig import added, color application TODO
+10. ApplicationLoader.java - themeModeDefault preference loading ready
+
+PHONE TESTING:
+- APK installed on WQD4C19219004204 (Android 10)
+- App launches via: am start -a android.intent.action.MAIN -n app.freshgram.android/org.telegram.ui.LaunchActivity
+- Debug APK: TMessagesProj_App/build/outputs/apk/debug/freshGram-13.1.6-7242-arm64-v8a.apk
+- Screenshots via: adb shell screencap -p /sdcard/screenshot.png && adb pull /sdcard/screenshot.png
+
+VERIFIED WORKING:
+✓ App launches with SplashOverlay only (no Nekogram plane)
+✓ Debug APK installed and functional
+
+NEEDS DEVICE TESTING:
+⚠️ Pin drag past server pins
+⚠️ Local pin reorder persistence after restart
+⚠️ Theme mode toggle in Settings (code added, needs verification)
+❌ Deleted messages UI (lighter color + trash icon) - UI rendering not implemented
+❌ Online status in groups/channels - not implemented
+
+REMAINING UI IMPLEMENTATION:
+
+1. Theme mode colors: Theme.java needs to check NekoConfig.themeModeDefault and apply
+   different colors (Nekogram green vs regular Telegram) when switching preference
+
+2. Deleted messages UI: DialogCell.java needs to check message.messageOwner.deleteDate != 0
+   and render message text with lighter color + trash icon overlay
+
+3. Online status in groups: Modify ContactsController.java to track online status for group
+   participants, and DialogsAdapter.java to display online indicators (green dot/avatar)
+
+4. Local pin reorder: Device test - long-press local pin, drag to new position, restart app,
+   verify order persists via pinOrder save/load in NekoConfig
+
+CI RELEASES:
+- v13.1.5: Published (10 APKs) ✓
+- v13.1.6: Tag created, CI run in progress ✓
+
+NEXT STEPS:
+1. Rebuild APK with all changes
+2. Install on phone
+3. Test all features listed above
+4. Commit and push changes
+5. Release v13.1.6

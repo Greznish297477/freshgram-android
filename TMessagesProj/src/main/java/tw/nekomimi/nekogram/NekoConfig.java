@@ -125,6 +125,7 @@ public class NekoConfig {
     public static boolean hideSponsoredMessages = false;
     public static boolean keepDeleteHistory = true;
     public static boolean themeModeDefault = false; // false = Nekogram green, true = regular Telegram
+    public static boolean showOnlineInGroup = true; // show online members count in groups (like AyuGram)
     public static boolean hideForwardButton = false;
     
     // Theme mode colors
@@ -257,6 +258,7 @@ public class NekoConfig {
             hideSponsoredMessages = preferences.getBoolean("hideSponsoredMessages", false);
             keepDeleteHistory = preferences.getBoolean("keepDeleteHistory", true);
             themeModeDefault = preferences.getBoolean("themeModeDefault", false);
+            showOnlineInGroup = preferences.getBoolean("showOnlineInGroup", true);
             hideForwardButton = preferences.getBoolean("hideForwardButton", false);
             useSystemDns = preferences.getBoolean("useSystemDns", false);
             useIpv4Fetch = preferences.getBoolean("useIpv4Fetch", false);
@@ -424,7 +426,7 @@ public class NekoConfig {
         object.addProperty("fontFamily", preferences.getInt("fontFamily", FONT_FAMILY_SYSTEM));
         for (String key : new String[]{"antiRecall", "ghostMode", "keepDeletedDialogs", "streamerMode",
                 "unlimitedSelection", "keepEditHistory", "hideSponsoredMessages", "keepDeleteHistory",
-                "themeModeDefault", "allowTabsReorder", "hideForwardButton", "useSystemDns", "useIpv4Fetch", "peekLastSeen", "materialBubbles"}) {
+                "themeModeDefault", "showOnlineInGroup", "allowTabsReorder", "hideForwardButton", "useSystemDns", "useIpv4Fetch", "peekLastSeen", "materialBubbles"}) {
             if (preferences.contains(key)) {
                 object.addProperty(key, preferences.getBoolean(key, "keepEditHistory".equals(key) || "keepDeleteHistory".equals(key) || "allowTabsReorder".equals(key)));
             }
@@ -1092,6 +1094,11 @@ public class NekoConfig {
     public static void toggleThemeModeDefault() {
         themeModeDefault = !themeModeDefault;
         preferences.edit().putBoolean("themeModeDefault", themeModeDefault).apply();
+    }
+
+    public static void toggleShowOnlineInGroup() {
+        showOnlineInGroup = !showOnlineInGroup;
+        preferences.edit().putBoolean("showOnlineInGroup", showOnlineInGroup).apply();
     }
 
     public static void toggleUseSystemDns() {

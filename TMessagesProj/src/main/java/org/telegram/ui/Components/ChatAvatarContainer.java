@@ -66,6 +66,8 @@ import org.telegram.ui.Stories.StoriesUtilities;
 import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.community.CommunityArrowDrawable;
 
+import tw.nekomimi.nekogram.NekoConfig;
+
 import java.util.concurrent.atomic.AtomicReference;
 
 import me.vkryl.android.animator.BoolAnimator;
@@ -1309,10 +1311,11 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
 
     public static CharSequence getChatSubtitle(TLRPC.Chat chat, TLRPC.ChatFull info, int onlineCount) {
         CharSequence newSubtitle = null;
+        boolean showOnline = NekoConfig.showOnlineInGroup;
         if (ChatObject.isChannel(chat)) {
             if (info != null && info.participants_count != 0) {
                 if (chat.megagroup) {
-                    if (onlineCount > 1) {
+                    if (showOnline || onlineCount > 1) {
                         newSubtitle = String.format("%s, %s", LocaleController.formatPluralString("Members", info.participants_count), LocaleController.formatPluralString("OnlineCount", Math.min(onlineCount, info.participants_count)));
                     } else {
                         newSubtitle = LocaleController.formatPluralString("Members", info.participants_count);
@@ -1358,7 +1361,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
                 if (info != null && info.participants != null) {
                     count = info.participants.participants.size();
                 }
-                if (onlineCount > 1 && count != 0) {
+                if (showOnline || (onlineCount > 1 && count != 0)) {
                     newSubtitle = String.format("%s, %s", LocaleController.formatPluralString("Members", count), LocaleController.formatPluralString("OnlineCount", onlineCount));
                 } else {
                     newSubtitle = LocaleController.formatPluralString("Members", count);

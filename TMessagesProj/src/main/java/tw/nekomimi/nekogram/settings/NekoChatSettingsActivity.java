@@ -69,6 +69,7 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
     private final int disableGreetingStickerRow = rowId++;
     private final int hideChannelBottomButtonsRow = rowId++;
     private final int themeModeDefaultRow = rowId++;
+    private final int showOnlineInGroupRow = rowId++;
     private final int doubleTapActionRow = rowId++;
     private final int maxRecentStickersRow = rowId++;
 
@@ -150,6 +151,7 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
         items.add(UItem.asCheck(hideForwardRow, LocaleController.getString(R.string.HideForwardButton), LocaleController.getString(R.string.HideForwardButtonAbout)).slug("hideForward").setChecked(NekoConfig.hideForwardButton));
         items.add(UItem.asCheck(quickForwardRow, LocaleController.getString(R.string.QuickForward)).slug("quickForward").setChecked(NekoConfig.quickForward));
         items.add(UItem.asCheck(themeModeDefaultRow, LocaleController.getString(R.string.ThemeModeDefault)).slug("themeModeDefault").setChecked(NekoConfig.themeModeDefault));
+        items.add(UItem.asCheck(showOnlineInGroupRow, LocaleController.getString(R.string.ShowOnlineInGroup), LocaleController.getString(R.string.ShowOnlineInGroupAbout)).slug("showOnlineInGroup").setChecked(NekoConfig.showOnlineInGroup));
         items.add(UItem.asCheck(hideKeyboardOnChatScrollRow, LocaleController.getString(R.string.HideKeyboardOnChatScroll)).slug("hideKeyboardOnChatScroll").setChecked(NekoConfig.hideKeyboardOnChatScroll));
         items.add(UItem.asCheck(tryToOpenAllLinksInIVRow, LocaleController.getString(R.string.OpenAllLinksInInstantView)).slug("tryToOpenAllLinksInIV").setChecked(NekoConfig.tryToOpenAllLinksInIV));
         items.add(UItem.asCheck(disableJumpToNextRow, LocaleController.getString(R.string.DisableJumpToNextChannel)).slug("disableJumpToNext").setChecked(NekoConfig.disableJumpToNextChannel));
@@ -277,6 +279,11 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
                 ((TextCheckCell) view).setChecked(NekoConfig.themeModeDefault);
             }
             Theme.reloadDefaultColors();
+        } else if (id == showOnlineInGroupRow) {
+            NekoConfig.toggleShowOnlineInGroup();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(NekoConfig.showOnlineInGroup);
+            }
         } else if (id == hideKeyboardOnChatScrollRow) {
             NekoConfig.toggleHideKeyboardOnChatScroll();
             if (view instanceof TextCheckCell) {

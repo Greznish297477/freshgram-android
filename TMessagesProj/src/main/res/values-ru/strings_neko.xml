@@ -393,6 +393,8 @@
     <string name="ThemeModeDefaultAbout">Использовать обычные цвета Telegram вместо зелёной темы freshGram</string>
     <string name="ShowOnlineInGroup">Показывать онлайн-участников</string>
     <string name="ShowOnlineInGroupAbout">Отображать количество участников онлайн в групповых чатах (как в AyuGram)</string>
+    <string name="WinterSnow">Зимний снег</string>
+    <string name="WinterSnowAbout">Показывать падающие снежинки во время зимних праздников (можно отключить)</string>
     <string name="MsgEditHistory">История правок</string>
     <string name="MsgEditHistoryEmpty">Прежних версий не сохранено</string>
     <string name="CopyMessageId">Скопировать ID сообщения</string>

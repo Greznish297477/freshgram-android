@@ -397,6 +397,8 @@
     <string name="ThemeModeDefaultAbout">Use regular Telegram colors instead of the freshGram green theme</string>
     <string name="ShowOnlineInGroup">Show online members count</string>
     <string name="ShowOnlineInGroupAbout">Display the number of online members in group chats (like AyuGram)</string>
+    <string name="WinterSnow">Winter snow effect</string>
+    <string name="WinterSnowAbout">Show falling snowflakes during winter holidays (can be disabled)</string>
     <string name="MsgEditHistory">Edit history</string>
     <string name="MsgEditHistoryEmpty">No previous versions saved</string>
     <string name="CopyMessageId">Copy message ID</string>

@@ -116,6 +116,23 @@ jobs:
             echo "$GOOGLE_SERVICES_JSON" | base64 --decode > TMessagesProj_App/google-services.json
           fi
 
+      - name: Set version from tag
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          # Remove 'v' prefix if present
+          VERSION="${TAG#v}"
+          echo "Version from tag: $VERSION"
+          # Update gradle.properties
+          sed -i "s/^APP_VERSION_NAME=.*/APP_VERSION_NAME=$VERSION/" gradle.properties
+          # Increment version code from current
+          CURRENT_CODE=$(grep '^APP_VERSION_CODE=' gradle.properties | cut -d= -f2)
+          NEW_CODE=$((CURRENT_CODE + 1))
+          sed -i "s/^APP_VERSION_CODE=.*/APP_VERSION_CODE=$NEW_CODE/" gradle.properties
+          sed -i "s/^TG_APP_VERSION_CODE=.*/TG_APP_VERSION_CODE=$NEW_CODE/" gradle.properties
+          sed -i "s/^TG_APP_VERSION_NAME=.*/TG_APP_VERSION_NAME=$VERSION/" gradle.properties
+          echo "Updated to version $VERSION (code $NEW_CODE)"
+          cat gradle.properties | grep -E 'APP_VERSION|TG_APP_VERSION'
+
       - name: Build FULL
         run: |
           ./gradlew :TMessagesProj_App:assembleRelease --no-daemon -Pandroid.injected.testOnly=false

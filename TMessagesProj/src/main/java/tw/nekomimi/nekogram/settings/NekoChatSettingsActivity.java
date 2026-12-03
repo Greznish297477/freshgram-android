@@ -4,7 +4,6 @@ import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorColor;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -273,12 +272,11 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
                 ((TextCheckCell) view).setChecked(NekoConfig.hideForwardButton);
             }
         } else if (id == themeModeDefaultRow) {
-            NekoConfig.themeModeDefault = !NekoConfig.themeModeDefault;
+            NekoConfig.toggleThemeModeDefault();
             if (view instanceof TextCheckCell) {
                 ((TextCheckCell) view).setChecked(NekoConfig.themeModeDefault);
             }
-            // TODO: Apply theme mode change to UI
-            // When themeModeDefault changes, UI colors should switch between Nekogram green and regular Telegram
+            Theme.reloadDefaultColors();
         } else if (id == hideKeyboardOnChatScrollRow) {
             NekoConfig.toggleHideKeyboardOnChatScroll();
             if (view instanceof TextCheckCell) {

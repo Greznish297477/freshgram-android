@@ -45,6 +45,21 @@ import java.util.ArrayList;
 
 public class AvatarDrawable extends Drawable {
 
+    /**
+     * freshGram paints the Saved Messages and Telegram service avatars green.
+     * When the user switches to the regular Telegram look we fall back to the
+     * normal themed palette instead.
+     */
+    private static boolean useFreshgramGreen() {
+        try {
+            return !ApplicationLoader.applicationContext
+                    .getSharedPreferences("nekoconfig", android.app.Activity.MODE_PRIVATE)
+                    .getBoolean("themeModeDefault", false);
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
     private TextPaint namePaint;
     private boolean hasGradient;
     private boolean hasAdvancedGradient;
@@ -259,10 +274,15 @@ public class AvatarDrawable extends Drawable {
         } else if (avatarType == AVATAR_TYPE_ARCHIVED) {
             color = color2 = getThemedColor(Theme.key_avatar_backgroundArchivedHidden);
         } else if (avatarType == AVATAR_TYPE_SAVED) {
-            // freshGram: зелёная закладка «Избранное», как Telegram, но под цвет приложения
             hasGradient = true;
-            color = 0xFF0F9200;
-            color2 = 0xFF94F389;
+            if (useFreshgramGreen()) {
+                // freshGram: зелёная закладка «Избранное», как Telegram, но под цвет приложения
+                color = 0xFF0F9200;
+                color2 = 0xFF94F389;
+            } else {
+                color = getThemedColor(Theme.key_avatar_backgroundSaved);
+                color2 = getThemedColor(Theme.key_avatar_background2Saved);
+            }
         } else if (avatarType == AVATAR_TYPE_SUGGESTION || avatarType == AVATAR_TYPE_REPLIES || avatarType == AVATAR_TYPE_OTHER_CHATS) {
             hasGradient = true;
             color = getThemedColor(Theme.key_avatar_backgroundSaved);
@@ -405,7 +425,7 @@ public class AvatarDrawable extends Drawable {
         invalidateTextLayout = true;
         hasGradient = true;
         hasAdvancedGradient = false;
-        if (id == 777000) {
+        if (id == 777000 && useFreshgramGreen()) {
             color = 0xFF0F9200;
             color2 = 0xFF94F389;
         } else {
@@ -440,9 +460,15 @@ public class AvatarDrawable extends Drawable {
 
         customIconDrawable = null;
         if (id == 777000) {
-            // Telegram official chat: фирменный зелёный + белый логотип-самолётик.
-            color = 0xFF0F9200;
-            color2 = 0xFF94F389;
+            // Telegram official chat: белый логотип-самолётик. In freshGram mode the
+            // background is the branded green, in regular mode it is the usual blue.
+            if (useFreshgramGreen()) {
+                color = 0xFF0F9200;
+                color2 = 0xFF94F389;
+            } else {
+                color = getThemedColor(Theme.key_avatar_backgroundSaved);
+                color2 = getThemedColor(Theme.key_avatar_background2Saved);
+            }
             customIconDrawable = ApplicationLoader.applicationContext.getResources().getDrawable(R.drawable.ic_telegram_plane);
             scaleSize = 1.0f;
         } else if (profileColor != null) {

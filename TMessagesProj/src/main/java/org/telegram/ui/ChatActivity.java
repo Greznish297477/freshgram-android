@@ -34311,18 +34311,34 @@ public class ChatActivity extends BaseFragment implements
                 }
             }
 
+            LinearLayout row = new LinearLayout(context);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.TOP);
+
+            ImageView trash = new ImageView(context);
+            trash.setImageResource(R.drawable.msg_delete);
+            trash.setColorFilter(dateColor);
+            row.addView(trash, LayoutHelper.createLinear(18, 18, 0, 1, 8, 0));
+
+            LinearLayout column = new LinearLayout(context);
+            column.setOrientation(LinearLayout.VERTICAL);
+
             TextView header = new TextView(context);
             header.setTextSize(1, 13);
             header.setTextColor(dateColor);
             header.setText((sender.isEmpty() ? "" : sender + " · ") + LocaleController.formatDateTime(entry.date * 1000L, true));
-            content.addView(header, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 10, 0, 0));
+            column.addView(header, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
             TextView textView = new TextView(context);
             textView.setTextSize(1, 16);
-            textView.setTextColor(textColor);
+            // Deleted messages are shown lighter than normal text.
+            textView.setTextColor(ColorUtils.setAlphaComponent(textColor, 190));
             textView.setTextIsSelectable(true);
             textView.setText(entry.text);
-            content.addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+            column.addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+
+            row.addView(column, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f));
+            content.addView(row, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 10, 0, 0));
         }
 
         ScrollView scrollView = new ScrollView(context);

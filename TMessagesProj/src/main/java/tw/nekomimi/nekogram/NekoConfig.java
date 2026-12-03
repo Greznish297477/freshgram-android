@@ -256,7 +256,7 @@ public class NekoConfig {
             keepEditHistory = preferences.getBoolean("keepEditHistory", true);
             hideSponsoredMessages = preferences.getBoolean("hideSponsoredMessages", false);
             keepDeleteHistory = preferences.getBoolean("keepDeleteHistory", true);
-        themeModeDefault = preferences.getBoolean("themeModeDefault", false);
+            themeModeDefault = preferences.getBoolean("themeModeDefault", false);
             hideForwardButton = preferences.getBoolean("hideForwardButton", false);
             useSystemDns = preferences.getBoolean("useSystemDns", false);
             useIpv4Fetch = preferences.getBoolean("useIpv4Fetch", false);
@@ -1087,6 +1087,11 @@ public class NekoConfig {
     public static void toggleHideForwardButton() {
         hideForwardButton = !hideForwardButton;
         preferences.edit().putBoolean("hideForwardButton", hideForwardButton).apply();
+    }
+
+    public static void toggleThemeModeDefault() {
+        themeModeDefault = !themeModeDefault;
+        preferences.edit().putBoolean("themeModeDefault", themeModeDefault).apply();
     }
 
     public static void toggleUseSystemDns() {

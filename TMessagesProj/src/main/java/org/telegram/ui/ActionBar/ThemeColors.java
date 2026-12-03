@@ -2,10 +2,13 @@ package org.telegram.ui.ActionBar;
 
 import static org.telegram.ui.ActionBar.Theme.*;
 
+import android.app.Activity;
 import android.graphics.Color;
 import android.util.SparseArray;
 
 import androidx.core.graphics.ColorUtils;
+
+import org.telegram.messenger.ApplicationLoader;
 
 import java.util.HashMap;
 
@@ -885,7 +888,227 @@ public class ThemeColors {
         defaultColors[key_telegram_color] = TELEGRAM_COLOR;
         defaultColors[key_telegram_color_text] = TELEGRAM_COLOR_TEXT;
 
+        if (isRegularThemeMode()) {
+            applyRegularTelegramColors(defaultColors);
+        }
         return defaultColors;
+    }
+
+    /**
+     * true when the user turned the freshGram green theme off and wants the
+     * regular Telegram look.
+     */
+    public static boolean isRegularThemeMode() {
+        try {
+            return ApplicationLoader.applicationContext
+                    .getSharedPreferences("nekoconfig", Activity.MODE_PRIVATE)
+                    .getBoolean("themeModeDefault", false);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Restores the original Telegram palette for the keys that the freshGram
+     * branding had recoloured green. Called only in regular Telegram mode.
+     */
+    private static void applyRegularTelegramColors(int[] defaultColors) {
+        defaultColors[key_dialogTextLink] = 0xff2678b6;
+        defaultColors[key_dialogTextBlue] = 0xff2f8cc9;
+        defaultColors[key_dialogTextBlue2] = 0xff3a95d5;
+        defaultColors[key_dialogTextBlue4] = 0xff19a7e8;
+        defaultColors[key_dialogTextGray] = 0xff348bc1;
+        defaultColors[key_gift_ribbon] = 0xFF46A4F2;
+        defaultColors[key_windowBackgroundChecked] = 0xff229AF0;
+        defaultColors[key_progressCircle] = 0xff1c93e3;
+        defaultColors[key_windowBackgroundWhiteBlueText] = 0xff4092cd;
+        defaultColors[key_windowBackgroundWhiteBlueText2] = 0xff3a95d5;
+        defaultColors[key_windowBackgroundWhiteBlueText3] = 0xff2678b6;
+        defaultColors[key_windowBackgroundWhiteBlueText4] = 0xff1c93e3;
+        defaultColors[key_windowBackgroundWhiteBlueText5] = 0xff4c8eca;
+        defaultColors[key_windowBackgroundWhiteBlueText6] = 0xff3a8ccf;
+        defaultColors[key_windowBackgroundWhiteBlueText7] = 0xff377aae;
+        defaultColors[key_windowBackgroundWhiteBlueButton] = 0xff1e88d3;
+        defaultColors[key_windowBackgroundWhiteBlueIcon] = 0xff379de5;
+        defaultColors[key_switchTrackBlueChecked] = 0xff1079C4;
+        defaultColors[key_contextProgressInner1] = 0xffbfdff6;
+        defaultColors[key_contextProgressOuter1] = 0xff2b96e2;
+        defaultColors[key_contextProgressInner2] = 0xffbfdff6;
+        defaultColors[key_avatar_backgroundSaved] = 0xff69BDF9;
+        defaultColors[key_avatar_background2Saved] = 0xff409FE1;
+        defaultColors[key_avatar_backgroundCyan] = 0xff5BCBE3;
+        defaultColors[key_avatar_background2Cyan] = 0xff359AD4;
+        defaultColors[key_avatar_backgroundBlue] = 0xff5CAFFA;
+        defaultColors[key_avatar_background2Blue] = 0xff408ACF;
+        defaultColors[key_avatar_nameInMessageCyan] = 0xff309EBA;
+        defaultColors[key_avatar_nameInMessageBlue] = 0xff368AD1;
+        defaultColors[key_chats_tabUnreadActiveBackground] = 0xFF66ade1; //0xFF298ACF;
+        defaultColors[key_chats_verifiedBackground] = 0xff33a8e6;
+        defaultColors[key_chats_menuItemCheck] = 0xff598fba;
+        defaultColors[key_chats_menuPhoneCats] = 0xffc2e5ff;
+        defaultColors[key_chats_actionBackground] = 0xff65a9e0;
+        defaultColors[key_chats_actionPressedBackground] = 0xff569dd6;
+        defaultColors[key_chats_menuTopBackgroundCats] = 0xff598fba;
+        defaultColors[key_chat_attachActiveTab] = 0xff33a7f5;
+        defaultColors[key_chat_attachGalleryBackground] = 0xff459df5;
+        defaultColors[key_chat_inBubbleSelected] = 0xffecf7fd;
+        defaultColors[key_chat_inBubbleShadow] = 0xff1d3753;
+        defaultColors[key_chat_inMediaIconSelected] = 0xffeff8fe;
+        defaultColors[key_chat_messageLinkIn] = 0xff2678b6;
+        defaultColors[key_chat_messageLinkOut] = 0xff2678b6;
+        defaultColors[key_chat_inMenuSelected] = 0xff98c1ce;
+        defaultColors[key_chat_inInstantSelected] = 0xff3079b5;
+        defaultColors[key_chat_inForwardedNameText] = 0xff3886c7;
+        defaultColors[key_chat_inReplyLine] = 0xff599fd8;
+        defaultColors[key_chat_inPreviewLine] = 0xff70b4e8;
+        defaultColors[key_chat_inContactNameText] = 0xff4e9ad4;
+        defaultColors[key_chat_inAudioSelectedProgress] = 0xffeff8fe;
+        defaultColors[key_chat_inAudioTitleText] = 0xff4e9ad4;
+        defaultColors[key_chat_inAudioSeekbarSelected] = 0xffbcdee8;
+        defaultColors[key_chat_inVoiceSeekbarSelected] = 0xffbcdee8;
+        defaultColors[key_chat_inFileProgressSelected] = 0xffcbeaf6;
+        defaultColors[key_chat_inFileBackgroundSelected] = 0xffcbeaf6;
+        defaultColors[key_chat_emojiPanelStickerPackSelectorLine] = 0xff56abf0;
+        defaultColors[key_chat_emojiPanelStickerSetNameHighlight] = 0xff278ddb;
+        defaultColors[key_chat_unreadMessagesStartText] = 0xff5695cc;
+        defaultColors[key_chat_messagePanelCursor] = 0xff54a1db;
+        defaultColors[key_chat_recordedVoiceBackground] = 0xff5DADE8;
+        defaultColors[key_chat_recordedVoiceDarkerBackground] = 0xff1F89DB;
+        defaultColors[key_chat_recordedVoiceProgress] = 0xffB1DEFF;
+        defaultColors[key_chat_recordVoiceCancel] = 0xff3A95D4;
+        defaultColors[key_chat_emojiPanelNewTrending] = 0xff4da6ea;
+        defaultColors[key_chat_inlineResultIcon] = 0xff5795cc;
+        defaultColors[key_chat_topPanelLine] = 0xff3fa8ef;
+        defaultColors[key_chat_inLoaderSelected] = 0xff65abe0;
+        defaultColors[key_chat_inQuote] = 0xff459BD8;
+        defaultColors[key_profile_creatorIcon] = 0xff3a95d5;
+        defaultColors[key_profile_tabSelectedText] = 0xff3a95d5;
+        defaultColors[key_profile_tabSelectedLine] = 0xff4fa6e9;
+        defaultColors[key_player_progressCachedBackground] = 0xffC5DCF0;
+        defaultColors[key_player_progress] = 0xff54AAEB;
+        defaultColors[key_player_buttonActive] = 0xff4ca8ea;
+        defaultColors[key_files_folderIconBackground] = 0xff5dafeb;
+        defaultColors[key_passport_authorizeBackground] = 0xff45abef;
+        defaultColors[key_passport_authorizeBackgroundSelected] = 0xff409ddb;
+        defaultColors[key_location_sendLocationBackground] = 0xff469df6;
+        defaultColors[key_location_sendLocationText] = 0xff1c8ad8;
+        defaultColors[key_location_liveLocationProgress] = 0xff359fe5;
+        defaultColors[key_location_placeLocationBackground] = 0xff4ca8ea;
+        defaultColors[key_location_actionActiveIcon] = 0xff4290e6;
+        defaultColors[key_dialog_liveLocationProgress] = 0xff359fe5;
+        defaultColors[key_featuredStickers_addButton2] = 0xFF56baf0;
+        defaultColors[key_featuredStickers_addButtonPressed] = 0xff2288d1;
+        defaultColors[key_featuredStickers_removeButtonText] = 0xff5093d3;
+        defaultColors[key_featuredStickers_unread] = 0xff4da6ea;
+        defaultColors[key_returnToCallBackground] = 0xff44a1e3;
+        defaultColors[key_sharedMedia_startStopLoadIcon] = 0xff36a2ee;
+        defaultColors[key_sharedMedia_photoPlaceholder] = 0xffedf3f7;
+        defaultColors[key_groupcreate_cursor] = 0xff52a3db;
+        defaultColors[key_login_progressInner] = 0xffe1eaf2;
+        defaultColors[key_login_progressOuter] = 0xff62a0d0;
+        defaultColors[key_picker_enabledButton] = 0xff19a7e8;
+        defaultColors[key_picker_badge] = 0xff29b6f7;
+        defaultColors[key_chat_botSwitchToInlineText] = 0xff4391cc;
+        defaultColors[key_undo_cancelColor] = 0xff85caff;
+        defaultColors[key_chat_TextSelectionCursor] = 0xFF419FE8;
+        defaultColors[key_chat_outTextSelectionCursor] = 0xFF419FE8;
+        defaultColors[key_chat_editMediaButton] = 0xff1A9CFF;
+        defaultColors[key_chat_msgIvButtonDefaultInlineIn] = 0xffe9f3fa;
+        defaultColors[key_chat_msgIvButtonDefaultInlineInPressed] = 0xffe9f3fa;
+        defaultColors[key_statisticChartBackZoomColor] = 0xff108BE3;
+        defaultColors[key_statisticChartLine_blue] = 0xff327FE5;
+        defaultColors[key_statisticChartLine_lightblue] = 0xff58A8ED;
+        defaultColors[key_color_blue] = 0xff327FE5;
+        defaultColors[key_color_lightblue] = 0xff58A8ED;
+        defaultColors[key_voipgroup_checkMenu] = 0xff6BB6F9;
+        defaultColors[key_voipgroup_muteButton3] = 0xff56C7FE;
+        defaultColors[key_voipgroup_connectingProgress] = 0xff28BAFF;
+        defaultColors[key_voipgroup_unmuteButton] = 0xff539EF8;
+        defaultColors[key_voipgroup_unmuteButton2] = 0xff66D4FB;
+        defaultColors[key_voipgroup_listeningText] = 0xff4DB8FF;
+        defaultColors[key_voipgroup_overlayBlue1] = 0xff2BCEFF;
+        defaultColors[key_voipgroup_overlayBlue2] = 0xff0976E3;
+        defaultColors[key_voipgroup_topPanelBlue1] = 0xff60C7FB;
+        defaultColors[key_voipgroup_topPanelBlue2] = 0xff519FF9;
+        defaultColors[key_voipgroup_overlayAlertGradientMuted] = 0xff236D92;
+        defaultColors[key_voipgroup_overlayAlertGradientMuted2] = 0xff2C4D6B;
+        defaultColors[key_voipgroup_overlayAlertGradientUnmuted2] = 0xff284C75;
+        defaultColors[key_voipgroup_mutedByAdminGradient] = 0xff57A4FE;
+        defaultColors[key_voipgroup_overlayAlertMutedByAdmin2] = 0xff2F5078;
+        defaultColors[key_premiumGradient1] = 0xff55A5FF;
+        defaultColors[key_premiumGradientBackground1] = 0xff55A5FF;
+        defaultColors[key_premiumStarGradient2] = 0xffE3ECFA;
+        defaultColors[key_premiumGradientBottomSheet1] = 0xff5B9DE7;
+        defaultColors[key_stories_circle1] = 0xFF2C9EFC; // 0xFF39DF3C;
+        defaultColors[key_stories_circle2] = 0xFF2fc183; // 0xFF4DBBFF;
+        defaultColors[key_stories_circle_dialog1] = 0xFF2C9EFC; // 0xFF4AED55;
+        defaultColors[key_stories_circle_dialog2] = 0xFF2fc183; // 0xFF4DC3FF;
+        defaultColors[key_chat_inArticleCodeBackground] = 0xfff1f5f9;
+        defaultColors[key_code_operator] = 0xFF4DBBFF;
+        defaultColors[key_code_number] = 0xFF327FE5;
+        defaultColors[key_glass_tabSelected] = 0xFF1a91e6;
+        defaultColors[key_glass_tabSelectedText] = 0xFF0d7fcf;
+        defaultColors[key_telegram_color_dialogsLogo] = 0xFF168bdb;
+        defaultColors[key_dialogTopBackground] = 0xFF298ACF;
+        defaultColors[key_dialogInputFieldActivated] = 0xFF229AF0;
+        defaultColors[key_dialogCheckboxSquareBackground] = 0xFF229AF0;
+        defaultColors[key_dialogRadioBackgroundChecked] = 0xFF229AF0;
+        defaultColors[key_dialogButton] = 0xFF298ACF;
+        defaultColors[key_dialogRoundCheckBox] = 0xFF229AF0;
+        defaultColors[key_dialogFloatingButton] = 0xFF229AF0;
+        defaultColors[key_windowBackgroundWhiteValueText] = 0xFF298ACF;
+        defaultColors[key_windowBackgroundWhiteLinkText] = 0xFF298ACF;
+        defaultColors[key_windowBackgroundWhiteBlueHeader] = 0xFF298ACF;
+        defaultColors[key_windowBackgroundWhiteInputFieldActivated] = 0xFF229AF0;
+        defaultColors[key_switchTrackChecked] = 0xFF229AF0;
+        defaultColors[key_switch2TrackChecked] = 0xFF229AF0;
+        defaultColors[key_checkboxSquareBackground] = 0xFF229AF0;
+        defaultColors[key_radioBackgroundChecked] = 0xFF229AF0;
+        defaultColors[key_fastScrollActive] = 0xFF229AF0;
+        defaultColors[key_avatar_backgroundArchivedHidden] = 0xFF229AF0;
+        defaultColors[key_actionBarTabActiveText] = 0xFF298ACF;
+        defaultColors[key_actionBarTabLine] = 0xFF298ACF;
+        defaultColors[key_chats_unreadCounter] = 0xFF229AF0;
+        defaultColors[key_chats_archiveBackground] = 0xFF229AF0;
+        defaultColors[key_chats_nameMessage] = 0xFF298ACF;
+        defaultColors[key_chats_attachMessage] = 0xFF298ACF;
+        defaultColors[key_chats_actionMessage] = 0xFF298ACF;
+        defaultColors[key_chats_archivePullDownBackgroundActive] = 0xFF229AF0;
+        defaultColors[key_chat_attachCheckBoxBackground] = 0xFF229AF0;
+        defaultColors[key_chat_status] = 0xFF298ACF;
+        defaultColors[key_chat_inInstant] = 0xFF298ACF;
+        defaultColors[key_chat_inPreviewInstantText] = 0xFF298ACF;
+        defaultColors[key_chat_inViaBotNameText] = 0xFF298ACF;
+        defaultColors[key_chat_inReplyNameText] = 0xFF298ACF;
+        defaultColors[key_chat_inSiteNameText] = 0xFF298ACF;
+        defaultColors[key_chat_inAudioSeekbarFill] = 0xFF229AF0;
+        defaultColors[key_chat_inVoiceSeekbarFill] = 0xFF229AF0;
+        defaultColors[key_chat_inFileNameText] = 0xFF298ACF;
+        defaultColors[key_chat_inContactBackground] = 0xFF229AF0;
+        defaultColors[key_chat_fieldOverlayText] = 0xFF298ACF;
+        defaultColors[key_chat_replyPanelIcons] = 0xFF229AF0;
+        defaultColors[key_chat_replyPanelName] = 0xFF298ACF;
+        defaultColors[key_chat_messagePanelSend] = 0xFF229AF0;
+        defaultColors[key_chat_goDownButtonCounterBackground] = 0xFF229AF0;
+        defaultColors[key_chat_messagePanelVoiceBackground] = 0xFF229AF0;
+        defaultColors[key_chat_topPanelTitle] = 0xFF298ACF;
+        defaultColors[key_chat_addContact] = 0xFF298ACF;
+        defaultColors[key_chat_inLoader] = 0xFF229AF0;
+        defaultColors[key_profile_verifiedBackground] = 0xFF229AF0;
+        defaultColors[key_featuredStickers_addedIcon] = 0xFF229AF0;
+        defaultColors[key_featuredStickers_addButton] = 0xFF229AF0;
+        defaultColors[key_inappPlayerPlayPause] = 0xFF229AF0;
+        defaultColors[key_changephoneinfo_image2] = 0xFF229AF0;
+        defaultColors[key_chat_msgIvButtonPrimaryIn] = 0xFF229AF0;
+        defaultColors[key_chat_msgIvButtonPrimaryInPressed] = 0xFF229AF0;
+        defaultColors[key_chat_msgIvButtonDefaultInlineInText] = 0xFF298ACF;
+        defaultColors[key_voipgroup_windowBackgroundWhiteInputFieldActivated] = 0xFF229AF0;
+        defaultColors[key_chat_inReactionButtonBackground] = 0xFF229AF0;
+        defaultColors[key_chat_inReactionButtonText] = 0xFF298ACF;
+        defaultColors[key_iv_ab_progress] = 0xFF229AF0;
+        defaultColors[key_botKeyboard_button_primary] = 0xFF229AF0;
+        defaultColors[key_telegram_color] = 0xFF229AF0;
+        defaultColors[key_telegram_color_text] = 0xFF298ACF;
     }
 
     public static SparseArray<String> createColorKeysMap() {

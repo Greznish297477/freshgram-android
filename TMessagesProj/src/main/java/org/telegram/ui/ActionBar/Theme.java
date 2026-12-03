@@ -6148,6 +6148,25 @@ public class Theme {
         refreshThemeColors(false, false);
     }
 
+    /**
+     * Rebuilds the default palette and re-applies it without restarting the app.
+     * Used when the user switches between the freshGram green theme and the
+     * regular Telegram look.
+     */
+    public static void reloadDefaultColors() {
+        try {
+            defaultColors = ThemeColors.createDefaultColors();
+            ThemeInfo theme = currentTheme;
+            if (theme != null) {
+                // Re-apply the active theme so Day/Night also pick their regular
+                // (blue) asset variant when the green theme is switched off.
+                applyTheme(theme, false, false, theme.isDark());
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
     public static void refreshThemeColors(boolean bg, boolean messages) {
         currentColors = currentColorsNoAccent.clone();
         shouldDrawGradientIcons = true;
@@ -7289,7 +7308,23 @@ public class Theme {
         saveOtherThemes(true);
     }
 
+    /**
+     * Day/Night assets were recoloured for the freshGram green theme. In regular
+     * Telegram mode we transparently load the original blue variants instead.
+     */
+    private static String resolveAssetName(String assetName) {
+        if (assetName != null && ThemeColors.isRegularThemeMode()) {
+            if ("day.attheme".equals(assetName)) {
+                return "day_regular.attheme";
+            } else if ("night.attheme".equals(assetName)) {
+                return "night_regular.attheme";
+            }
+        }
+        return assetName;
+    }
+
     public static File getAssetFile(String assetName) {
+        assetName = resolveAssetName(assetName);
         File file = new File(ApplicationLoader.getFilesDirFixed(), assetName);
         long size;
         try {

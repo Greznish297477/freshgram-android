@@ -393,6 +393,8 @@
     <string name="DeletedMessagesEmpty">No deleted messages saved for this chat</string>
     <string name="HideForwardButton">Hide forward button</string>
     <string name="HideForwardButtonAbout">Remove the forward action from the message menu</string>
+    <string name="ThemeModeDefault">Regular Telegram theme</string>
+    <string name="ThemeModeDefaultAbout">Use regular Telegram colors instead of the freshGram green theme</string>
     <string name="MsgEditHistory">Edit history</string>
     <string name="MsgEditHistoryEmpty">No previous versions saved</string>
     <string name="CopyMessageId">Copy message ID</string>

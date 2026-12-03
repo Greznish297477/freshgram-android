@@ -1124,6 +1124,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private AvatarDrawable contactAvatarDrawable;
     private Drawable locationLoadingThumb;
     private Drawable gradientDrawable;
+    private Drawable deletedTrashDrawable;
     private Paint gradientLoadingPaint;
     private CaptionContainerView.PeriodDrawable oncePeriod;
     private Paint onceClearPaint;
@@ -6428,6 +6429,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             groupMedia.onDetachedFromWindow();
         }
         avatarImage.onDetachedFromWindow();
+        if (forwardAvatar != null) {
+            forwardAvatar.setParent(null);
+            forwardAvatar = null;
+        }
         if (sideImage != null) {
             sideImage.onDetachedFromWindow();
         }
@@ -7163,6 +7168,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             groupCallDrawableColor = 0;
             instantViewButtonText = null;
             drawForwardedName = false;
+            forwardAvatar = null;
             drawCommentButton = false;
             photoImage.setSideClip(0);
             photoImage.setAspectFit(false);
@@ -7373,6 +7379,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (messageObject.type == MessageObject.TYPE_JOINED_CHANNEL) {
                 drawBackground = true;
                 drawForwardedName = false;
+                forwardAvatar = null;
                 hasReplyQuote = false;
                 isReplyQuote = false;
                 isReplyTaskOrPollOption = false;
@@ -7401,6 +7408,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 measureTime(currentMessageObject);
                 backgroundWidth += timeWidth + dp(12);
                 drawForwardedName = false;
+                forwardAvatar = null;
                 hasReplyQuote = false;
                 isReplyQuote = false;
                 isReplyTaskOrPollOption = false;
@@ -8873,6 +8881,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 createSelectorDrawable(0);
                 drawName = false;
                 drawForwardedName = false;
+                forwardAvatar = null;
                 drawPhotoImage = false;
                 if (AndroidUtilities.isTablet()) {
                     backgroundWidth = Math.min(AndroidUtilities.getMinTabletSide() - dp(50 + (isSideMenued ? ChatActivity.SIDE_MENU_WIDTH : drawAvatar ? 52 : 0)), dp(270));
@@ -16842,6 +16851,19 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             return;
         }
 
+        // freshGram: Handle deleted messages - show with blur/fade effect and trash icon
+        boolean isDeletedMessage = currentMessageObject != null && currentMessageObject.deleted && !currentMessageObject.deletedByThanos;
+        float deletedAlpha = 1.0f;
+        if (isDeletedMessage) {
+            if (!NekoConfig.showDeletedInChat) {
+                // If setting is disabled, don't draw deleted messages at all
+                return;
+            }
+            // Apply fade effect (50% opacity)
+            deletedAlpha = 0.5f;
+            alpha *= deletedAlpha;
+        }
+
         int firstVisibleBlockNum;
         int lastVisibleBlockNum;
         if (origin && !drawAllBlocks) {
@@ -17185,6 +17207,30 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
             if (restore != Integer.MIN_VALUE) {
                 canvas.restoreToCount(restore);
+            }
+
+            // freshGram: Draw trash icon for deleted messages
+            if (isDeletedMessage && NekoConfig.showDeletedInChat) {
+                if (deletedTrashDrawable == null) {
+                    deletedTrashDrawable = ContextCompat.getDrawable(getContext(), R.drawable.msg_delete).mutate();
+                }
+                int trashSize = dp(18);
+                int trashMargin = dp(6);
+                int trashX, trashY;
+                if (currentMessageObject.isOutOwner()) {
+                    trashX = (int) (textX + maxWidth - trashSize - trashMargin);
+                } else {
+                    trashX = (int) (textX + trashMargin);
+                }
+                trashY = (int) (textY + dp(4));
+                deletedTrashDrawable.setBounds(trashX, trashY, trashX + trashSize, trashY + trashSize);
+                deletedTrashDrawable.setAlpha((int) (255 * alpha * 0.7f));
+                deletedTrashDrawable.setColorFilter(new PorterDuffColorFilter(
+                    getThemedColor(currentMessageObject.isOutOwner() ? Theme.key_chat_messageTextOut : Theme.key_chat_messageTextIn),
+                    PorterDuff.Mode.SRC_IN
+                ));
+                deletedTrashDrawable.draw(canvas);
+                deletedTrashDrawable.setColorFilter(null);
             }
         }
     }

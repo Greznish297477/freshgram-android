@@ -19,6 +19,7 @@ import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.BitmapDrawable;
@@ -117,6 +118,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
     private CharSequence lastSubtitle;
     private int lastSubtitleColorKey = -1;
     private Integer overrideSubtitleColor;
+    private Paint onlineIndicatorPaint;
 
     private SharedMediaLayout.SharedMediaPreloader sharedMediaPreloader;
     private Theme.ResourcesProvider resourcesProvider;
@@ -266,6 +268,8 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
         avatarImageView.setContentDescription(getString(R.string.AccDescrProfilePicture));
         avatarImageView.setRoundRadius(dp(21));
         addView(avatarImageView);
+        onlineIndicatorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        onlineIndicatorPaint.setColor(0xFF00C853); // Green color for online indicator
         if (avatarClickable) {
             final TLRPC.Chat chat = parentFragment != null ? parentFragment.getCurrentChat() : null;
             if (chat != null && chat.linked_community_id != 0) {
@@ -1558,6 +1562,30 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
         }
         if (botVerificationDrawable != null) {
             botVerificationDrawable.detach();
+        }
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (NekoConfig.showOnlineInGroup && parentFragment != null) {
+            TLRPC.Chat chat = parentFragment.getCurrentChat();
+            if (chat != null && !ChatObject.isChannel(chat) && onlineCount > 1) {
+                if (avatarImageView != null && avatarImageView.getVisibility() == VISIBLE) {
+                    int avatarSize = avatarImageView.getMeasuredWidth();
+                    int indicatorSize = dp(10);
+                    int x = avatarImageView.getRight() - indicatorSize / 2;
+                    int y = avatarImageView.getBottom() - indicatorSize / 2;
+                    canvas.drawCircle(x, y, indicatorSize / 2f, onlineIndicatorPaint);
+                    // White border
+                    onlineIndicatorPaint.setStyle(Paint.Style.STROKE);
+                    onlineIndicatorPaint.setStrokeWidth(dp(1.5f));
+                    onlineIndicatorPaint.setColor(0xFFFFFFFF);
+                    canvas.drawCircle(x, y, indicatorSize / 2f, onlineIndicatorPaint);
+                    onlineIndicatorPaint.setStyle(Paint.Style.FILL);
+                    onlineIndicatorPaint.setColor(0xFF00C853);
+                }
+            }
         }
     }
 

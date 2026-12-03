@@ -333,6 +333,7 @@ public class SharedConfig {
     public static TLRPC.TL_help_appUpdate pendingAppUpdate;
     public static int pendingAppUpdateBuildVersion;
     public static long lastUpdateCheckTime;
+    public static boolean autoUpdateFromGitHub = true;
 
     public static boolean hasEmailLogin;
 
@@ -488,6 +489,7 @@ public class SharedConfig {
                     editor.remove("appUpdate");
                 }
                 editor.putLong("appUpdateCheckTime", lastUpdateCheckTime);
+                editor.putBoolean("autoUpdateFromGitHub", autoUpdateFromGitHub);
 
                 editor.apply();
 
@@ -556,6 +558,7 @@ public class SharedConfig {
                 passcodeSalt = new byte[0];
             }
             lastUpdateCheckTime = preferences.getLong("appUpdateCheckTime", System.currentTimeMillis());
+            autoUpdateFromGitHub = preferences.getBoolean("autoUpdateFromGitHub", true);
             try {
                 String update = preferences.getString("appUpdate", null);
                 if (update != null) {

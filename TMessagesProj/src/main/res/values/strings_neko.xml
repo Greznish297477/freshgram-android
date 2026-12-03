@@ -399,6 +399,8 @@
     <string name="ShowOnlineInGroupAbout">Display the number of online members in group chats (like AyuGram)</string>
     <string name="WinterSnow">Winter snow effect</string>
     <string name="WinterSnowAbout">Show falling snowflakes during winter holidays (can be disabled)</string>
+    <string name="ShowDeletedInChat">Show deleted messages in chat</string>
+    <string name="ShowDeletedInChatAbout">Display deleted messages with blur/fade effect and trash icon (can be disabled)</string>
     <string name="MsgEditHistory">Edit history</string>
     <string name="MsgEditHistoryEmpty">No previous versions saved</string>
     <string name="CopyMessageId">Copy message ID</string>
@@ -407,4 +409,6 @@
     <string name="FreshgramUpdateAvailable">freshGram %1$s is available</string>
     <string name="FreshgramUpdateError">Failed to check for updates. Please try again later.</string>
     <string name="FreshgramUpdateAllowInstall">Allow installing apps from freshGram to install the update</string>
+    <string name="FreshgramAutoUpdate">Auto-update from GitHub</string>
+    <string name="FreshgramAutoUpdateInfo">Automatically check for updates from GitHub Releases on app start</string>
 </resources>

@@ -127,6 +127,7 @@ public class NekoConfig {
     public static boolean themeModeDefault = false; // false = Nekogram green, true = regular Telegram
     public static boolean showOnlineInGroup = true; // show online members count in groups (like AyuGram)
     public static boolean winterSnow = true; // enable winter snow effect
+    public static boolean showDeletedInChat = true; // show deleted messages in chat with blur/fade effect and icon
     public static boolean hideForwardButton = false;
     
     // Theme mode colors
@@ -261,6 +262,7 @@ public class NekoConfig {
             themeModeDefault = preferences.getBoolean("themeModeDefault", false);
             showOnlineInGroup = preferences.getBoolean("showOnlineInGroup", true);
             winterSnow = preferences.getBoolean("winterSnow", true);
+            showDeletedInChat = preferences.getBoolean("showDeletedInChat", true);
             hideForwardButton = preferences.getBoolean("hideForwardButton", false);
             useSystemDns = preferences.getBoolean("useSystemDns", false);
             useIpv4Fetch = preferences.getBoolean("useIpv4Fetch", false);
@@ -428,7 +430,7 @@ public class NekoConfig {
         object.addProperty("fontFamily", preferences.getInt("fontFamily", FONT_FAMILY_SYSTEM));
         for (String key : new String[]{"antiRecall", "ghostMode", "keepDeletedDialogs", "streamerMode",
                 "unlimitedSelection", "keepEditHistory", "hideSponsoredMessages", "keepDeleteHistory",
-                "themeModeDefault", "showOnlineInGroup", "winterSnow", "allowTabsReorder", "hideForwardButton", "useSystemDns", "useIpv4Fetch", "peekLastSeen", "materialBubbles"}) {
+                "themeModeDefault", "showOnlineInGroup", "winterSnow", "showDeletedInChat", "allowTabsReorder", "hideForwardButton", "useSystemDns", "useIpv4Fetch", "peekLastSeen", "materialBubbles"}) {
             if (preferences.contains(key)) {
                 object.addProperty(key, preferences.getBoolean(key, "keepEditHistory".equals(key) || "keepDeleteHistory".equals(key) || "allowTabsReorder".equals(key)));
             }
@@ -1106,6 +1108,11 @@ public class NekoConfig {
     public static void toggleWinterSnow() {
         winterSnow = !winterSnow;
         preferences.edit().putBoolean("winterSnow", winterSnow).apply();
+    }
+
+    public static void toggleShowDeletedInChat() {
+        showDeletedInChat = !showDeletedInChat;
+        preferences.edit().putBoolean("showDeletedInChat", showDeletedInChat).apply();
     }
 
     public static void toggleUseSystemDns() {

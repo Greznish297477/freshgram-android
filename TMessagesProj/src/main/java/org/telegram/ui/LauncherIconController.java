@@ -3,12 +3,23 @@ package org.telegram.ui;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
+import androidx.core.content.ContextCompat;
+
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.R;
 
 public class LauncherIconController {
     private static final String PREF_KEY = "freshgram_launcher_icon";
+    private static Bitmap cachedIconBitmap = null;
+    private static LauncherIcon cachedIconType = null;
 
     public static void tryFixLauncherIconIfNeeded() {
         // freshGram: после обновления APK система может сбросить состояние компонентов.
@@ -61,6 +72,44 @@ public class LauncherIconController {
             }
         }
         return LauncherIcon.DEFAULT;
+    }
+
+    /** freshGram: возвращает текущую иконку приложения как Bitmap для уведомлений. */
+    public static Bitmap getCurrentAppIconBitmap() {
+        LauncherIcon currentIcon = getSelectedIcon();
+        if (cachedIconBitmap != null && cachedIconType == currentIcon) {
+            return cachedIconBitmap;
+        }
+        try {
+            int size = AndroidUtilities.dp(64); // Standard notification large icon size
+            Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            Drawable foreground = ContextCompat.getDrawable(ApplicationLoader.applicationContext, currentIcon.foreground);
+            if (foreground != null) {
+                int padding = size / 8;
+                foreground.setBounds(padding, padding, size - padding, size - padding);
+                // Draw background circle
+                Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                paint.setColor(ContextCompat.getColor(ApplicationLoader.applicationContext, currentIcon.background));
+                canvas.drawCircle(size / 2f, size / 2f, size / 2f, paint);
+                foreground.draw(canvas);
+            }
+            cachedIconBitmap = bitmap;
+            cachedIconType = currentIcon;
+            return bitmap;
+        } catch (Throwable ignore) {
+            // Fallback to default
+            try {
+                return BitmapFactory.decodeResource(ApplicationLoader.applicationContext.getResources(), R.mipmap.ic_launcher);
+            } catch (Throwable e) {
+                return null;
+            }
+        }
+    }
+
+    public static void clearCachedIcon() {
+        cachedIconBitmap = null;
+        cachedIconType = null;
     }
 
     public static boolean isEnabled(LauncherIcon icon) {

@@ -1131,13 +1131,8 @@ public class FilterTabsView extends FrameLayout {
             }
             scrollToTab(tabView.currentTab, position);
         });
-        listView.setOnItemLongClickListener((view, position) -> {
-            if (!delegate.canPerformActions() || isEditing || !delegate.didSelectTab((TabView) view, position == currentPosition)) {
-                return false;
-            }
-            listView.hideSelector(true);
-            return true;
-        });
+        // freshGram: disable long-press on filter tabs to prevent showing options menu
+        listView.setOnItemLongClickListener((view, position) -> false);
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {

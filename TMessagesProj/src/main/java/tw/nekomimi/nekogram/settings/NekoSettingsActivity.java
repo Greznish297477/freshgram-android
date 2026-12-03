@@ -28,6 +28,7 @@ import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.SettingsSearchCell;
+import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Components.BackupImageView;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.FragmentFloatingButton;
@@ -72,6 +73,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity implements Fa
     private final int translationRow = rowId++;
     private final int donateRow = rowId++;
     private final int updateRow = rowId++;
+    private final int autoUpdateRow = rowId++;
 
     private final int sponsorRow = 100;
 
@@ -183,6 +185,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity implements Fa
         items.add(UItem.asButtonSubtext(translationRow, R.drawable.msg_translate, LocaleController.getString(R.string.Translation), LocaleController.getString(R.string.TranslationAbout)).slug("translation"));
         items.add(UItem.asButtonSubtext(donateRow, R.drawable.msg_input_like, LocaleController.getString(R.string.Donate), LocaleController.getString(R.string.DonateAbout)).slug("donate"));
         items.add(UItem.asButtonSubtext(updateRow, R.drawable.msg_download_settings, LocaleController.getString(R.string.CheckUpdate), UpdateHelper.formatDateUpdate(SharedConfig.lastUpdateCheckTime)).slug("checkUpdate"));
+        items.add(UItem.asCheck(autoUpdateRow, LocaleController.getString(R.string.FreshgramAutoUpdate), LocaleController.getString(R.string.FreshgramAutoUpdateInfo)).slug("autoUpdate").setChecked(SharedConfig.autoUpdateFromGitHub));
         items.add(UItem.asShadow(null));
 
         newsList.clear();
@@ -238,6 +241,12 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity implements Fa
                 });
                 item.subtext = LocaleController.getString(R.string.CheckingUpdate);
                 listView.adapter.notifyItemChanged(position);
+            }
+        } else if (id == autoUpdateRow) {
+            SharedConfig.autoUpdateFromGitHub = !SharedConfig.autoUpdateFromGitHub;
+            SharedConfig.saveConfig();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(SharedConfig.autoUpdateFromGitHub);
             }
         } else if (id >= sponsorRow) {
             var news = newsList.get(id - sponsorRow);

@@ -4706,6 +4706,12 @@ public class NotificationsController extends BaseController implements Notificat
 
                     }
                 }
+            } else {
+                // freshGram: Use currently selected app icon as fallback for large icon
+                Bitmap appIconBitmap = org.telegram.ui.LauncherIconController.getCurrentAppIconBitmap();
+                if (appIconBitmap != null) {
+                    mBuilder.setLargeIcon(appIconBitmap);
+                }
             }
 
             int configImportance = 0;
@@ -5731,6 +5737,12 @@ public class NotificationsController extends BaseController implements Notificat
             }
             if (avatarBitmap != null) {
                 builder.setLargeIcon(avatarBitmap);
+            } else {
+                // freshGram: Use currently selected app icon for expanded notification when no avatar
+                Bitmap appIconBitmap = org.telegram.ui.LauncherIconController.getCurrentAppIconBitmap();
+                if (appIconBitmap != null) {
+                    builder.setLargeIcon(appIconBitmap);
+                }
             }
 
             if (!AndroidUtilities.needShowPasscode(false) && !SharedConfig.isWaitingForPasscodeEnter) {
@@ -5885,7 +5897,9 @@ public class NotificationsController extends BaseController implements Notificat
 
     public static Person.Builder loadRoundAvatar(long dialogId, File avatar, Person.Builder personBuilder) {
         if (dialogId == UserObject.OAUTH) {
-            personBuilder.setIcon(IconCompat.createWithResource(ApplicationLoader.applicationContext, R.mipmap.ic_launcher));
+            // Use currently selected app icon instead of standard ic_launcher
+            org.telegram.ui.LauncherIconController.LauncherIcon selectedIcon = org.telegram.ui.LauncherIconController.getSelectedIcon();
+            personBuilder.setIcon(IconCompat.createWithResource(ApplicationLoader.applicationContext, selectedIcon.foreground));
             return personBuilder;
         }
         if (avatar != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

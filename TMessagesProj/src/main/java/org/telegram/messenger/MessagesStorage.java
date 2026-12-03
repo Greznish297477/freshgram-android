@@ -14669,9 +14669,6 @@ public class MessagesStorage extends BaseController {
                                 }
                             }
                         }
-                        if (!DialogObject.isEncryptedDialog(did) && !deleteFiles && did != currentUser) {
-                            continue;
-                        }
                         NativeByteBuffer data = cursor.byteBufferValue(1);
                         if (data != null) {
                             TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
@@ -14683,6 +14680,10 @@ public class MessagesStorage extends BaseController {
                                 } catch (Throwable e) {
                                     FileLog.e(e);
                                 }
+                            }
+                            if (!DialogObject.isEncryptedDialog(did) && !deleteFiles && did != currentUser) {
+                                data.reuse();
+                                continue;
                             }
                             if (deletedMessages != null) {
                                 deletedMessages.add(message);

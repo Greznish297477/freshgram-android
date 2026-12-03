@@ -71,6 +71,7 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
     private final int themeModeDefaultRow = rowId++;
     private final int showOnlineInGroupRow = rowId++;
     private final int winterSnowRow = rowId++;
+    private final int showDeletedInChatRow = rowId++;
     private final int doubleTapActionRow = rowId++;
     private final int maxRecentStickersRow = rowId++;
 
@@ -154,6 +155,7 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
         items.add(UItem.asCheck(themeModeDefaultRow, LocaleController.getString(R.string.ThemeModeDefault)).slug("themeModeDefault").setChecked(NekoConfig.themeModeDefault));
         items.add(UItem.asCheck(showOnlineInGroupRow, LocaleController.getString(R.string.ShowOnlineInGroup), LocaleController.getString(R.string.ShowOnlineInGroupAbout)).slug("showOnlineInGroup").setChecked(NekoConfig.showOnlineInGroup));
         items.add(UItem.asCheck(winterSnowRow, LocaleController.getString(R.string.WinterSnow), LocaleController.getString(R.string.WinterSnowAbout)).slug("winterSnow").setChecked(NekoConfig.winterSnow));
+        items.add(UItem.asCheck(showDeletedInChatRow, LocaleController.getString(R.string.ShowDeletedInChat), LocaleController.getString(R.string.ShowDeletedInChatAbout)).slug("showDeletedInChat").setChecked(NekoConfig.showDeletedInChat));
         items.add(UItem.asCheck(hideKeyboardOnChatScrollRow, LocaleController.getString(R.string.HideKeyboardOnChatScroll)).slug("hideKeyboardOnChatScroll").setChecked(NekoConfig.hideKeyboardOnChatScroll));
         items.add(UItem.asCheck(tryToOpenAllLinksInIVRow, LocaleController.getString(R.string.OpenAllLinksInInstantView)).slug("tryToOpenAllLinksInIV").setChecked(NekoConfig.tryToOpenAllLinksInIV));
         items.add(UItem.asCheck(disableJumpToNextRow, LocaleController.getString(R.string.DisableJumpToNextChannel)).slug("disableJumpToNext").setChecked(NekoConfig.disableJumpToNextChannel));
@@ -290,6 +292,11 @@ public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
             NekoConfig.toggleWinterSnow();
             if (view instanceof TextCheckCell) {
                 ((TextCheckCell) view).setChecked(NekoConfig.winterSnow);
+            }
+        } else if (id == showDeletedInChatRow) {
+            NekoConfig.toggleShowDeletedInChat();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(NekoConfig.showDeletedInChat);
             }
         } else if (id == hideKeyboardOnChatScrollRow) {
             NekoConfig.toggleHideKeyboardOnChatScroll();

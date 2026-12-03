@@ -6099,7 +6099,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     private boolean firstAppUpdateCheck = true;
     public void checkAppUpdate(boolean force, Browser.Progress progress) {
-        if (!force && !BuildVars.CHECK_UPDATES) {
+        if (!force && !SharedConfig.autoUpdateFromGitHub) {
             return;
         }
         if (BuildVars.UPDATE_FROM_GITHUB) {

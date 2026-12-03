@@ -223,6 +223,7 @@
     <string name="MarkdownParseLinks">Синтаксический анализатор ссылок</string>
     <string name="MarkdownAbout">Изменяйте текст сообщений, используя markdown: ^1**жирный**^1, ^2__курсив__^2, ^3~~зачёркнутый~~^3, ^4`моноширинный`^4, ^5||скрытый||^5, ^6текст^7url^8.</string>
     <string name="MarkdownAbout2">Изменяйте текст сообщений, используя markdown: ^1**жирный**^1, ^2__курсив__^2, ^3~~зачёркнутый~~^3, ^4`моноширинный`^4, ^5||скрытый||^5.</string>
+    <string name="AppIconNox">Ночь</string>
     <string name="AppIconOldSchool">Extera</string>
     <string name="AppIconMerio">Chibi 2</string>
     <string name="AppIconRainbow">Discord</string>
@@ -395,6 +396,8 @@
     <string name="ShowOnlineInGroupAbout">Отображать количество участников онлайн в групповых чатах (как в AyuGram)</string>
     <string name="WinterSnow">Зимний снег</string>
     <string name="WinterSnowAbout">Показывать падающие снежинки во время зимних праздников (можно отключить)</string>
+    <string name="ShowDeletedInChat">Показывать удалённые в чате</string>
+    <string name="ShowDeletedInChatAbout">Отображать удалённые сообщения с эффектом размытия и значком корзины (можно отключить)</string>
     <string name="MsgEditHistory">История правок</string>
     <string name="MsgEditHistoryEmpty">Прежних версий не сохранено</string>
     <string name="CopyMessageId">Скопировать ID сообщения</string>
@@ -403,4 +406,6 @@
     <string name="FreshgramUpdateAvailable">Доступна freshGram %1$s</string>
     <string name="FreshgramUpdateError">Не удалось проверить обновления. Попробуйте позже.</string>
     <string name="FreshgramUpdateAllowInstall">Разрешите установку приложений из freshGram, чтобы обновиться</string>
+    <string name="FreshgramAutoUpdate">Автообновление из GitHub</string>
+    <string name="FreshgramAutoUpdateInfo">Автоматически проверять обновления из GitHub Releases при запуске</string>
 </resources>
